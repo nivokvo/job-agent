@@ -343,7 +343,7 @@ fetch("data.json?" + Date.now()).then((r) => r.json()).then((D) => draw(last = D
 .vc .st{color:var(--t3);font-size:12px;margin-bottom:6px}
 .vc .ln{margin:4px 0}.vc .ln b{color:var(--t1);font-weight:500}
 </style>
-<div class="vc" id="vc"><div class="p" aria-live="polite"><div class="st">Ask how the agent works, what the numbers say, or how to reach me. Calls are short, about 4 minutes.</div><div class="tx"></div></div><button type="button" aria-label="Talk to my agent by voice"><i></i><span>Talk to my agent</span></button></div>
+<div class="vc" id="vc"><div class="p" aria-live="polite"><div class="st">Ask how the agent works, what the numbers say, or how to reach me. Each visitor gets 5 minutes a day.</div><div class="tx"></div></div><button type="button" aria-label="Talk to my agent by voice"><i></i><span>Talk to my agent</span></button></div>
 <script type="module">
 const box = document.getElementById("vc"), btn = box.querySelector("button"), lab = btn.querySelector("span"), st = box.querySelector(".st"), tx = box.querySelector(".tx");
 let conv = null, live = {};
