@@ -328,5 +328,43 @@ let last, rt, day, run;
 addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => last && draw(last), 150); });
 fetch("data.json?" + Date.now()).then((r) => r.json()).then((D) => draw(last = D)).catch(() => { $("ago").textContent = "could not load the logs"; document.querySelector(".strip .on i").style.background = "var(--t3)"; });
 </script>
+
+<!-- голос агента (Speko): модуль грузится только по нажатию -->
+<style>
+.vc{position:fixed;right:20px;bottom:20px;z-index:5;width:min(340px,calc(100vw - 40px));font:14px/1.45 -apple-system,BlinkMacSystemFont,sans-serif}
+.vc button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:10px;float:right;background:var(--t1);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:500;box-shadow:0 6px 24px rgba(0,0,0,.14)}
+.vc button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.vc button i{width:8px;height:8px;border-radius:50%;background:var(--live)}
+.vc[data-on] button i{animation:vcb 1.2s ease-in-out infinite}
+@keyframes vcb{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.vc[data-on] button i{animation:none}}
+.vc .p{clear:both;display:none;margin-bottom:10px;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:14px 16px;color:var(--t2);max-height:40vh;overflow:auto}
+.vc[data-open] .p{display:block}
+.vc .st{color:var(--t3);font-size:12px;margin-bottom:6px}
+.vc .ln{margin:4px 0}.vc .ln b{color:var(--t1);font-weight:500}
+</style>
+<div class="vc" id="vc"><div class="p" aria-live="polite"><div class="st">Ask how the agent works, what the numbers say, or how to reach me. Calls are short, about 4 minutes.</div><div class="tx"></div></div><button type="button" aria-label="Talk to my agent by voice"><i></i><span>Talk to my agent</span></button></div>
+<script type="module">
+const box = document.getElementById("vc"), btn = box.querySelector("button"), lab = btn.querySelector("span"), st = box.querySelector(".st"), tx = box.querySelector(".tx");
+let conv = null, live = {};
+const ui = {
+  state: s => { st.textContent = s; },
+  mode: m => { st.textContent = m === "speaking" ? "Agent is speaking" : "Listening"; },
+  line(src, text, fin) {
+    const who = src === "user" ? "You" : "Agent";
+    let el = live[who]; if (!el) { el = live[who] = document.createElement("div"); el.className = "ln"; el.innerHTML = "<b></b> <span></span>"; el.firstChild.textContent = who + ":"; tx.append(el); }
+    el.lastChild.textContent = text; if (fin) delete live[who];
+    box.querySelector(".p").scrollTop = 1e9;
+  },
+  end() { conv = null; live = {}; delete box.dataset.on; lab.textContent = "Talk to my agent"; st.textContent = "Call ended. Gleb: nivokvo@icloud.com · Telegram @nivokvo"; },
+  fail(m) { ui.end(); st.textContent = m; },
+};
+btn.onclick = async () => {
+  box.dataset.open = "";
+  if (conv) { lab.textContent = "Ending…"; try { await conv.endSession(); } finally { ui.end(); } return; }
+  box.dataset.on = ""; lab.textContent = "End call"; tx.textContent = "";
+  try { const { start } = await import("./voice.js"); conv = await start(ui); } catch (e) { ui.fail(e.message || "Could not connect"); }
+};
+</script>
 </body>
 </html>
