@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My agent applies to jobs for me</title>
-<meta name="description" content="An 18-year-old math student in Minsk built an agent that applies to jobs for him. Live numbers from its logs, updated every hour.">
+<title>Gleb Novikov: bots and LLM agents that do routine work</title>
+<meta name="description" content="Gleb Novikov, 18, math student in Minsk. Python and Cloudflare Workers bots and LLM agents: a job-hunting agent with live numbers, a train-seat bot with 100+ users.">
 <meta property="og:title" content="My agent has applied to jobs for me. Offers so far: 0">
 <meta property="og:description" content="Live numbers from a job-hunting agent built by a math student in Belarus, updated every hour. Including the part where Claude's judgment did no better than a coin flip.">
 <meta property="og:image" content="https://nivokvo.github.io/job-agent/og.png?v=1117">
@@ -142,7 +142,7 @@ footer{margin-top:32px;font-size:13px;color:var(--t3)}
   .role{grid-template-columns:1fr 1fr;gap:8px 16px}.role .what{grid-column:span 2}.role.head .what{display:none}
   .row{grid-template-columns:minmax(0,120px) minmax(0,1fr) 48px;gap:12px}
 }
-</style>
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}.proj a{display:block;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:20px 24px;text-decoration:none;color:inherit}.proj a:hover{border-color:var(--t3)}.proj b{display:block;font:500 17px -apple-system,BlinkMacSystemFont,sans-serif;color:var(--t1);margin-bottom:6px}.proj span{font-size:14px;color:var(--t2);line-height:1.5}.proj small{display:block;margin-top:8px;font-size:12px;color:var(--t3)}@media(max-width:720px){.proj{grid-template-columns:1fr}}</style>
 </head>
 <body>
 <div class="strip"><div>
@@ -156,6 +156,8 @@ footer{margin-top:32px;font-size:13px;color:var(--t3)}
 <div class="hero">
 <div>
 <h1>My agent has applied to <span class="num" data-k="applied">…</span> jobs for me. Offers so far: 0</h1>
+<p class="lead"><b>I build bots and LLM agents that take over routine work.</b> This one applies to jobs for me. A second watches train seats for more than 100 users. Claude Code writes the code; I set the task, run it on real data and measure the result. The projects are at the bottom of the page.</p>
+<p lang="ru">По-русски: делаю ботов и агентов на Python и Cloudflare Workers, которые берут на себя рутину. Мне 18, второй курс мехмата БГУ, Минск. Ниже живые цифры агента, который сам ищет мне работу, и список проектов.</p>
 <p>I'm Gleb, 18, a second-year math student in Minsk, Belarus. Since <span data-k="started">October</span>, a Python daemon on my MacBook has been looking for a job on my behalf. It reads every new posting, asks Claude whether it fits me, writes a cover letter, applies, and answers recruiters when the question is simple. When someone invites me to an interview, it stops and hands the chat over to me.</p>
 <p>The numbers on this page come straight from its logs and refresh every hour. Company names are left out.</p>
 </div>
@@ -231,6 +233,17 @@ footer{margin-top:32px;font-size:13px;color:var(--t3)}
 <li>Recruiter replies go through Opus and a second model that checks for invented facts. The agent sends at most 3 messages per chat on its own. An interview, a test task or an offer goes straight to me in Telegram.</li>
 <li>When the laptop sleeps, a Cloudflare Worker and GitHub Actions keep going. Captchas are never solved: the agent backs off and tries later.</li>
 </ol>
+</section>
+
+<section class="wide" id="projects">
+<div class="txt"><h2>Other things I built</h2>
+<p>Each card says what the project does and where to look. Code in all of them was written with Claude Code.</p></div>
+<div class="proj">
+<a href="https://github.com/nivokvo/job-watch-cloud"><b>Job agent: the code</b><span>The cloud half of this agent: scoring rules, reply safeguards (a second model checks drafts for invented facts), tests that run on every push.</span><small>Python, GitHub Actions, Cloudflare Workers</small></a>
+<a href="https://t.me/bilet_bzd_bot"><b>Bilet BZD: train-seat bot</b><span>Telegram bot and Mini App that watches Belarusian Railways and messages you when a seat appears. More than 100 users, 224 commits. Try the bot.</span><small>JavaScript, TypeScript, Cloudflare Workers, D1</small></a>
+<a href="https://github.com/nivokvo/svetokot"><b>Svetokot: smart-lamp bot</b><span>Telegram bot and Mini App for two Sber lamps: circadian mode by Minsk sunrise, sunrise alarm, sleep timer. Runs in the cloud with tests.</span><small>JavaScript, Cloudflare Workers</small></a>
+</div>
+<p style="margin-top:24px">More: <a href="https://github.com/nivokvo/portfolio">portfolio on GitHub</a>.</p>
 </section>
 
 <div class="end">
