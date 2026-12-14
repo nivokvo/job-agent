@@ -216,21 +216,13 @@ footer{margin-top:32px;font-size:13px;color:var(--t3)}
 </section>
 
 <section>
-<div class="txt">
-<h2>"Remote" usually means remote inside one country</h2>
-<p>On LinkedIn the agent has scored <b class="num" data-k="liScored">…</b> remote postings for juniors. <b class="num" data-k="liFit">…</b> passed. Most of the rest wanted an office, a US work permit or years of experience.</p>
-</div>
-<figure><div class="rows" id="li"></div><figcaption>LinkedIn remote postings for juniors, by what the agent decided</figcaption></figure>
-</section>
-
-<section>
 <div class="txt"><h2>How it works</h2>
 <p>So far it has sent <b class="num" data-k="autos">…</b> recruiter replies on its own and handed <b class="num" data-k="handoff">…</b> chats over to me.</p></div>
 <ol class="how">
-<li>A launchd daemon polls a local job board every minute on weekdays, and LinkedIn, Himalayas, Remote OK and the Hacker News hiring thread every few hours.</li>
+<li>A launchd daemon polls a local job board every minute on weekdays.</li>
 <li>A cheap model filters first. Claude Opus scores the survivors against one rules file and writes the cover letter.</li>
-<li>A headless browser applies. On LinkedIn, Claude Sonnet fills the Easy Apply form page by page and stops if a question needs a fact it doesn't have.</li>
-<li>Recruiter replies go through Opus and a second model that checks for invented facts. The agent sends at most 3 messages per chat on its own. An interview, a test task or an offer goes straight to me in Telegram.</li>
+<li>A headless browser applies, always with a cover letter.</li>
+<li>I answer recruiters on the job board myself. An interview, a test task or an offer reaches me in Telegram with a draft. Email replies go through Opus and a second model that checks for invented facts.</li>
 <li>When the laptop sleeps, a Cloudflare Worker and GitHub Actions keep going. Captchas are never solved: the agent backs off and tries later.</li>
 </ol>
 </section>
@@ -268,7 +260,7 @@ const date = (d) => new Date(d).toLocaleDateString("en-GB", {day: "numeric", mon
 function draw(D) {
   const k = D.kpi;
   const vals = {applied: k.applied, opened: k.opened, rejected: k.rejected, good: k.good, opus: D.model.opus, cv: D.model.cv.toFixed(2), prior: D.model.prior.toFixed(2), pos: D.model.pos, n: D.model.n,
-    openedPct: pct(k.opened, k.applied), goodOfOpened: pct(k.good, k.opened), liScored: D.li.scored, liFit: D.li.fit, autos: D.agent.autos, handoff: D.agent.handoff,
+    openedPct: pct(k.opened, k.applied), goodOfOpened: pct(k.good, k.opened), autos: D.agent.autos, handoff: D.agent.handoff,
     scoredAll: D.funnel[0][1].toLocaleString("en-US"), daysOn: Math.round((Date.now() - new Date(D.started)) / 864e5),
     started: new Date(D.started).toLocaleDateString("en-GB", {day: "numeric", month: "long"})};
   const dev = D.roles.find((r) => r.key === "dev");
@@ -331,9 +323,6 @@ function draw(D) {
   $("funnel").innerHTML = F.slice(2).map(([l, v], i) => `<div class="row${i === 3 ? " hi" : ""}"><div>${l}</div><div class="track"><i style="width:${Math.max(v ? 1.5 : 0, 100 * v / base)}%;background:${i === 3 ? "var(--acc)" : "var(--wait)"}"></i></div><div class="n num">${v}<small>${pct(v, base)}</small></div></div>`).join("");
   // роли: из чего состоят отклики + доля приглашений и насколько она может врать
   $("roles").innerHTML = D.roles.map((r) => `<div class="role"><div class="what">${r.label}<small>${r.n} applied</small></div><div class="track">${[["acc", r.good], ["rej", r.rej], ["wait", r.wait], ["unk", r.unk]].filter((q) => q[1]).map(([c, v]) => `<i style="flex:${v};background:var(--${c})" title="${v}"></i>`).join("")}</div><div class="rate">${r.known ? `<b class="big" style="color:var(--${r.good ? "acc" : "t3"})">${pct(r.good, r.known)}</b><span>${r.good} of ${r.known}<small>true rate likely ${Math.round(r.ci[0] * 100)}–${Math.round(r.ci[1] * 100)}%</small></span>` : "n/a"}</div></div>`).join("");
-  // LinkedIn: сколько прошло и почему отсеяны
-  const li = [["Passed: applied or will apply", D.li.fit, 1], ...D.li.why.map(([w, v]) => [w, v, 0])], mx = Math.max(...li.map((q) => q[1]));
-  $("li").innerHTML = li.map(([w, v, hi]) => `<div class="row${hi ? " hi" : ""}"><div>${w}</div><div class="track"><i style="width:${100 * v / mx}%;background:${hi ? "var(--acc)" : "var(--wait)"}"></i></div><div class="n num">${v}</div></div>`).join("");
 }
 $("sw").onclick = function () { const on = this.getAttribute("aria-checked") !== "true"; this.setAttribute("aria-checked", on);
   $("swt").textContent = on ? "Agent: on" : "Agent: off"; $("sws").textContent = on ? "Still running" : "This is what happens when you hire me"; };
